@@ -1,18 +1,18 @@
-const mysql = require('mysql2');
+const { Pool } = require('pg');
 
-const connection = mysql.createConnection({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME
-});
-
-connection.connect((err) => {
-    if(err){
-        console.log(err);
-    } else {
-        console.log('MySQL conectado');
+const pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: {
+        rejectUnauthorized: false
     }
 });
 
-module.exports = connection;
+pool.on('connect', () => {
+    console.log('NeonDB conectado');
+});
+
+pool.on('error', (err) => {
+    console.error('Error de conexión NeonDB:', err);
+});
+
+module.exports = pool;
