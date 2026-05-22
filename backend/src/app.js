@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 const cors = require('cors');
 require('dotenv').config();
 
@@ -8,11 +9,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Rutas públicas
-app.get('/', (req, res) => {
-    res.json({ message: 'API MelSkin - Funcionando correctamente' });
-});
+// Servir archivos estáticos del frontend
+app.use(express.static(path.join(__dirname, '../../frontend')));
 
+// API - Rutas
 const serviciosRoutes = require('./routes/servicios.routes');
 app.use('/api/servicios', serviciosRoutes);
 
@@ -25,9 +25,13 @@ app.use('/api/clientes', clientesRoutes);
 const citasRoutes = require('./routes/citas.routes');
 app.use('/api/citas', citasRoutes);
 
-// Manejo de rutas no encontradas
-app.use((req, res) => {
-    res.status(404).json({ error: 'Ruta no encontrada' });
+// Redirigir todas las rutas no-API al frontend
+app.use((req, res, next) => {
+    if (!req.path.startsWith('/api')) {
+        res.sendFile(path.join(__dirname, '../../frontend/index.html'));
+    } else {
+        next();
+    }
 });
 
 // Middleware de manejo de errores

@@ -1,49 +1,16 @@
-const API_URL = "http://localhost:3000/api";
-
 async function cargarServicios() {
 
     try {
 
         document.getElementById("loader").classList.remove("d-none");
 
-        let servicios = [];
+        const response = await fetch(`${API_URL}/servicios`);
 
-        try {
-
-            const response = await fetch(`${API_URL}/servicios`);
-            servicios = await response.json();
-
-        } catch {
-
-            servicios = [
-
-                {
-                    nombre: "Limpieza Facial",
-                    descripcion: "Tratamiento facial premium para hidratación profunda.",
-                    precio: 120000,
-                    duracion_minutos: 60,
-                    imagen_url: "https://images.unsplash.com/photo-1515377905703-c4788e51af15"
-                },
-
-                {
-                    nombre: "Manicure Spa",
-                    descripcion: "Cuidado profesional para uñas y manos.",
-                    precio: 80000,
-                    duracion_minutos: 45,
-                    imagen_url: "https://images.unsplash.com/photo-1604654894610-df63bc536371"
-                },
-
-                {
-                    nombre: "Keratina",
-                    descripcion: "Alisado y nutrición capilar profesional.",
-                    precio: 250000,
-                    duracion_minutos: 180,
-                    imagen_url: "https://images.unsplash.com/photo-1522337660859-02fbefca4702"
-                }
-
-            ];
-
+        if (!response.ok) {
+            throw new Error('Error al cargar servicios');
         }
+
+        const servicios = await response.json();
 
         const container = document.getElementById("servicios-container");
 
