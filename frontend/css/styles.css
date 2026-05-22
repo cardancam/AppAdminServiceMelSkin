@@ -1,0 +1,161 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#111;
+    color:white;
+}
+
+img{
+    max-width:100%;
+}
+
+.container{
+    width:95%;
+}
+
+@media(min-width:768px){
+
+    .container{
+        width:90%;
+    }
+}
+
+.navbar{
+    background:#000 !important;
+    padding:15px 0;
+}
+
+.navbar-brand{
+    color:white !important;
+    font-size:1.5rem;
+    font-weight:bold;
+}
+
+.nav-link{
+    color:white !important;
+    margin-left:10px;
+    transition:.3s;
+}
+
+.nav-link:hover{
+    color:#bdbdbd !important;
+}
+
+.hero{
+    min-height:100vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.75)),
+    url('https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=1400');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:4rem;
+    font-weight:bold;
+}
+
+.hero p{
+    font-size:1.2rem;
+    margin-top:15px;
+    color:#d1d1d1;
+}
+
+.btn-custom{
+    background:#fff;
+    color:#111;
+    border:none;
+    padding:12px 30px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn-custom:hover{
+    background:#cfcfcf;
+    transform:scale(1.05);
+}
+
+.section-title{
+    text-align:center;
+    margin:50px 0;
+}
+
+.card{
+    background:#1c1c1c;
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    transition:.4s;
+    color:white;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 30px rgba(255,255,255,.1);
+}
+
+.card img{
+    height:250px;
+    object-fit:cover;
+}
+
+.card-body{
+    padding:20px;
+}
+
+.form-control{
+    background:#222;
+    color:white;
+    border:1px solid #555;
+}
+
+.form-control:focus{
+    background:#222;
+    color:white;
+    border-color:#999;
+    box-shadow:none;
+}
+
+.footer{
+    background:#000;
+    padding:50px 20px;
+    text-align:center;
+    margin-top:50px;
+}
+
+.footer a{
+    text-decoration:none;
+    font-size:1.5rem;
+}
+
+#loader{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:2.5rem;
+    }
+
+    .hero p{
+        font-size:1rem;
+    }
+}
