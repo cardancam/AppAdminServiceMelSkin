@@ -9,7 +9,11 @@ async function cargarAdminCitas(){
 
     try{
 
+<<<<<<< Updated upstream
         const response = await fetch(`${API_URL}/admin/citas`,{
+=======
+        const response = await fetch(`${API_URL}/api/citas`,{
+>>>>>>> Stashed changes
 
             headers:{
                 Authorization:`Bearer ${token}`

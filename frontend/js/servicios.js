@@ -1,9 +1,59 @@
+<<<<<<< Updated upstream
 const API_URL = "http://localhost:3000/api";
+=======
+﻿const isHomePage = document.body.classList.contains('home-page');
+const featuredLimit = isHomePage ? 3 : undefined;
+
+const placeholderServices = [
+    {
+        nombre: 'Maquillaje Halloween',
+        descripcion: 'Maquillaje creativo para Halloween',
+        precio: 100000,
+        duracion_minutos: 90,
+        categoria: 'Maquillaje',
+        imagen_url: './images/maquillaje-halloween.jpg'
+    }
+];
+
+const formatPrice = (n) => {
+    if (n === undefined || n === null || n === '') return '';
+    const num = Number(n) || 0;
+    return num.toLocaleString('es-CO');
+};
+
+const getDefaultPrice = (name) => {
+    if (!name) return 100000;
+    if (name.includes('boda')) return 150000;
+    if (name.includes('quince') || name.includes('quincea') || name.includes('quinceañ')) return 130000;
+    if (name.includes('hallow')) return 100000;
+    if (name.includes('manicur') || name.includes('manicure')) return 70000;
+    if (name.includes('pedic') || name.includes('pedicure')) return 80000;
+    if (name.includes('limpieza')) return 90000;
+    if (name.includes('tinte')) return 100000;
+    if (name.includes('peinad') || name.includes('brushing')) return 80000;
+    return 100000;
+};
+
+const getImageForName = (name) => {
+    if (!name) return './images/maquillaje-profesional.jpg';
+    if (name.includes('hallow')) return './images/maquillaje-halloween.jpg';
+    if (name.includes('manicur') || name.includes('manicure')) return './images/Manicure.jpg';
+    if (name.includes('pedic') || name.includes('pedicure')) return './images/pedicure.jpg';
+    if (name.includes('limpieza')) return './images/limpieza facial.jpg';
+    if (name.includes('depil')) return './images/depilado piernas.png';
+    if (name.includes('tinte')) return './images/tinte completo.jpg';
+    if (name.includes('peinad') || name.includes('brushing')) return './images/peinados.jpg';
+    if (name.includes('masaj')) return './images/masaje-relajante.jpg';
+    if (name.includes('maquill')) return './images/maquillaje-profesional.jpg';
+    return './images/maquillaje-profesional.jpg';
+};
+>>>>>>> Stashed changes
 
 async function cargarServicios() {
-
     try {
+        document.getElementById('loader').classList.remove('d-none');
 
+<<<<<<< Updated upstream
         document.getElementById("loader").classList.remove("d-none");
 
         let servicios = [];
@@ -46,67 +96,153 @@ async function cargarServicios() {
         }
 
         const container = document.getElementById("servicios-container");
+=======
+        const response = await fetch(`${API_URL}/api/servicios`);
+        if (!response.ok) {
+            throw new Error('Error al cargar servicios');
+        }
 
-        container.innerHTML = "";
+        let servicios = await response.json();
 
-        servicios.forEach(servicio => {
+        // Deduplicate services by name (prefer entries that already have imagen_url or precio)
+        const byNameMap = {};
+        servicios.forEach(s => {
+            const key = (s.nombre || '').toString().trim().toLowerCase();
+            if (!key) return;
+            if (!byNameMap[key]) {
+                byNameMap[key] = s;
+            } else {
+                const cur = byNameMap[key];
+                const preferNew = (!cur.imagen_url && s.imagen_url) || (!cur.precio && s.precio);
+                if (preferNew) byNameMap[key] = s;
+            }
+        });
+        servicios = Object.values(byNameMap);
+>>>>>>> Stashed changes
 
-            container.innerHTML += `
+        if (!servicios.some(s => (s.nombre || '').toLowerCase().includes('hallow'))) {
+            servicios = servicios.concat(placeholderServices);
+        }
+        const container = document.getElementById('servicios-container');
+        container.innerHTML = '';
 
-                <div class="col-md-4 mb-4">
+        // On home page, prioritize showing three distinct makeup services: boda, quince, halloween
+        let serviciosToRender = servicios;
 
-                    <div class="card h-100 shadow-sm border-0">
+        if (isHomePage) {
+            const byName = (s, keywords) => {
+                const n = (s.nombre || '').toLowerCase();
+                return keywords.some(k => n.includes(k));
+            };
 
-                        <img 
-                            src="${servicio.imagen_url || 'https://via.placeholder.com/400'}"
-                            class="card-img-top"
-                            style="height: 250px; object-fit: cover;"
-                        >
+            const pick = (keywords) => {
+                return servicios.find(s => byName(s, keywords));
+            };
 
-                        <div class="card-body d-flex flex-column">
+            const wanted = [
+                { keys: ['hallow', 'halloween'], title: 'Maquillaje Halloween', img: './images/maquillaje-halloween.jpg' },
+                { keys: ['boda'], title: 'Maquillaje de boda', img: './images/maquillaje-profesional.jpg' },
+                { keys: ['quince', 'quincea', 'quinceaños', 'quinceañera'], title: 'Maquillaje de quince', img: './images/maquillaje-profesional.jpg' }
+            ];
 
-                            <h4 class="fw-bold">
-                                ${servicio.nombre}
-                            </h4>
+            const placeholders = [
+                ...placeholderServices,
+                { nombre: 'Maquillaje de boda', descripcion: 'Maquillaje para novias', precio: 150000, duracion_minutos: 120, imagen_url: './images/maquillaje-profesional.jpg' },
+                { nombre: 'Maquillaje de quince', descripcion: 'Maquillaje para quinceañeras', precio: 130000, duracion_minutos: 90, imagen_url: './images/maquillaje-profesional.jpg' }
+            ];
 
-                            <p class="text-muted">
-                                ${servicio.descripcion}
-                            </p>
+            const featured = [];
+            const usedIds = new Set();
 
-                            <h5 class="mt-2">
-                                $ ${servicio.precio}
-                            </h5>
+            // try to find each desired type
+            wanted.forEach(w => {
+                const found = servicios.find(s => byName(s, w.keys));
+                if (found && !usedIds.has(found.id)) {
+                    featured.push(found);
+                    usedIds.add(found.id);
+                }
+            });
 
-                            <p class="small text-secondary">
-                                Duración:
-                                ${servicio.duracion_minutos} min
-                            </p>
+            // Ensure Halloween is present as first featured (even if not in API)
+            const hasHalloween = featured.some(f => (f.nombre||'').toLowerCase().includes('hallow'));
+            if (!hasHalloween) {
+                const phHalloween = placeholders.find(p => p.nombre.toLowerCase().includes('hallow'));
+                if (phHalloween) {
+                    featured.unshift(phHalloween);
+                }
+            }
 
-                            <a
-                                href="agenda.html"
-                                class="btn btn-dark mt-auto"
-                            >
-                                Reservar
-                            </a>
+            // if we still need more, take any other maquillage or any services not used
+            if (featured.length < 3) {
+                const others = servicios.filter(s => !usedIds.has(s.id));
+                // prefer services that mention 'maquill'
+                others.sort((a,b) => {
+                    const an = (a.nombre||'').toLowerCase();
+                    const bn = (b.nombre||'').toLowerCase();
+                    const aScore = an.includes('maquill') ? 1 : 0;
+                    const bScore = bn.includes('maquill') ? 1 : 0;
+                    return bScore - aScore;
+                });
+                for (const s of others) {
+                    if (featured.length >= 3) break;
+                    featured.push(s);
+                    usedIds.add(s.id);
+                }
+            }
 
-                        </div>
+            // If still less than 3, fill with placeholders
+            let phIdx = 0;
+            while (featured.length < 3 && phIdx < placeholders.length) {
+                const placeholder = placeholders[phIdx];
+                if (!featured.some(f => (f.nombre||'').toLowerCase() === placeholder.nombre.toLowerCase())) {
+                    featured.push(placeholder);
+                }
+                phIdx++;
+            }
 
-                    </div>
-
-                </div>
-
-            `;
-
+            serviciosToRender = featured.slice(0,3);
+        }
+        // normalize image and price for all items to render
+        serviciosToRender = serviciosToRender.map(s => {
+            const name = (s.nombre || '').toLowerCase();
+            const copy = Object.assign({}, s);
+            if (!copy.precio) copy.precio = getDefaultPrice(name);
+            if (!copy.imagen_url && !copy.imagen && !copy.imagenUrl) copy.imagen_url = getImageForName(name);
+            return copy;
         });
 
-        document.getElementById("loader").classList.add("d-none");
+        serviciosToRender.forEach((servicio, idx) => {
+            const imgSrc = servicio.imagen_url;
+            const isFeaturedCard = isHomePage && idx < 3;
 
+            container.innerHTML += `
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0 bg-dark text-white overflow-hidden ${isFeaturedCard ? 'featured-card' : ''}">
+                        <img
+                            src="${imgSrc}"
+                            class="card-img-top"
+                            style="height: 250px; object-fit: cover;"
+                            alt="Imagen de ${servicio.nombre}"
+                        >
+                        <div class="card-body d-flex flex-column bg-black bg-opacity-75">
+                            <h4 class="fw-bold text-white mb-2">${servicio.nombre}</h4>
+                            <p class="text-light-50 mb-2">${servicio.descripcion || ''}</p>
+                            <div class="mt-auto">
+                                <h5 class="text-white mb-1">$ ${formatPrice(servicio.precio)}</h5>
+                                <p class="small text-secondary mb-3">Duración: ${servicio.duracion_minutos || ''} min</p>
+                                <a href="https://wa.me/3176009276?text=Hola%20MelSkin%2C%20me%20interesa%20el%20servicio%20${encodeURIComponent(servicio.nombre)}" target="_blank" class="btn btn-light w-100">Contáctame</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        document.getElementById('loader').classList.add('d-none');
     } catch (error) {
-
-        console.log(error);
-
+        console.error('Error cargando servicios:', error);
+        document.getElementById('loader').classList.add('d-none');
     }
-
 }
 
 cargarServicios();
