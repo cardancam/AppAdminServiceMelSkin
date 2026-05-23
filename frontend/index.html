@@ -23,15 +23,13 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 
 </head>
 
-<body>
+<body class="home-page">
 
 <nav class="navbar navbar-expand-lg navbar-dark">
 
 <div class="container">
 
-<a class="navbar-brand fw-bold" href="index.html">
-MelSkin
-</a>
+<a class="navbar-brand fw-bold" href="index.html"><img src="./Imagenes/logo-ms.png" alt="MelSkin Logo" class="brand-logo">MelSkin</a>
 
 <button class="navbar-toggler"
 type="button"
@@ -59,19 +57,25 @@ Servicios
 </a>
 </li>
 
-<li class="nav-item">
+<li class="nav-item d-none" id="nav-agenda">
 <a class="nav-link" href="agenda.html">
 Agenda
 </a>
 </li>
 
-<li class="nav-item">
+<li class="nav-item d-none" id="nav-citas">
 <a class="nav-link" href="citas.html">
 Mis citas
 </a>
 </li>
 
-<li class="nav-item">
+<li class="nav-item d-none" id="nav-logout">
+<a class="nav-link" href="#" onclick="logout(); return false;">
+Logout
+</a>
+</li>
+
+<li class="nav-item" id="nav-login">
 <a class="nav-link" href="login.html">
 Login
 </a>
@@ -97,19 +101,23 @@ MelSkin Beauty Studio
 Reserva tus citas de belleza fácilmente
 </p>
 
-<a href="agenda.html" class="btn btn-custom mt-4">
-Agendar cita
+<a href="servicios.html" class="btn btn-custom mt-4">
+Ver servicios
 </a>
 
 </div>
 
 </section>
 
-<section class="container py-5">
+<section class="container py-5 featured-hero">
 
 <h2 class="section-title">
-Servicios destacados
+Servicios MelSkin destacados
 </h2>
+
+<p class="text-center text-muted mb-4">
+Diseños creados para bodas, quinceaños, Halloween y eventos especiales.
+</p>
 
 <div id="loader" class="my-5 d-none">
 
@@ -119,6 +127,12 @@ Servicios destacados
 
 <div class="row" id="servicios-container">
 
+</div>
+
+<div class="text-center mt-4">
+<a href="servicios.html" class="btn btn-outline-light">
+Ver todos los servicios
+</a>
 </div>
 
 </section>
@@ -131,14 +145,14 @@ Servicios destacados
 
 <div class="card p-4 h-100">
 
-<i class="bi bi-calendar-check fs-1 mb-3"></i>
+<i class="bi bi-telephone fs-1 mb-3"></i>
 
 <h4>
-Agenda rápida
+Contacto directo
 </h4>
 
 <p>
-Reserva tus citas online en pocos minutos.
+Contáctanos por WhatsApp para recibir atención personalizada.
 </p>
 
 </div>
@@ -167,14 +181,14 @@ Tratamientos profesionales para resaltar tu belleza.
 
 <div class="card p-4 h-100">
 
-<i class="bi bi-phone fs-1 mb-3"></i>
+<i class="bi bi-heart fs-1 mb-3"></i>
 
 <h4>
-Atención personalizada
+Citas exclusivas
 </h4>
 
 <p>
-Contáctanos fácilmente por WhatsApp y redes sociales.
+Sólo disponibles para clientas registradas con atención VIP.
 </p>
 
 </div>
@@ -184,6 +198,43 @@ Contáctanos fácilmente por WhatsApp y redes sociales.
 </div>
 
 </section>
+
+<script src="./js/api.js"></script>
+<script src="./js/servicios.js"></script>
+
+<script>
+// Mostrar/ocultar opciones de menú según si está logged in
+function actualizarMenuLogin() {
+    const token = localStorage.getItem("token");
+    const navAgenda = document.getElementById("nav-agenda");
+    const navCitas = document.getElementById("nav-citas");
+    const navLogout = document.getElementById("nav-logout");
+    const navLogin = document.getElementById("nav-login");
+    
+    if (token) {
+        navAgenda.classList.remove("d-none");
+        navCitas.classList.remove("d-none");
+        navLogout.classList.remove("d-none");
+        navLogin.classList.add("d-none");
+    } else {
+        navAgenda.classList.add("d-none");
+        navCitas.classList.add("d-none");
+        navLogout.classList.add("d-none");
+        navLogin.classList.remove("d-none");
+    }
+}
+
+function logout(){
+    localStorage.removeItem("token");
+    actualizarMenuLogin();
+    window.location.href = "login.html";
+}
+
+actualizarMenuLogin();
+
+
+window.addEventListener("storage", actualizarMenuLogin);
+</script>
 
 <footer class="footer">
 

@@ -9,7 +9,7 @@ async function cargarAdminCitas(){
 
     try{
 
-        const response = await fetch(`${API_URL}/citas`,{
+        const response = await fetch(`${API_URL}/api/citas`,{
 
             headers:{
                 Authorization:`Bearer ${token}`

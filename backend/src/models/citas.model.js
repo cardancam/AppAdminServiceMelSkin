@@ -43,12 +43,58 @@ const actualizarEstadoCita = async (id, estado) => {
     return rowCount > 0;
 };
 
-const cancelarCita = async (id, clienteId) => {
+const cancelarCita = async (id, clienteId, esAdmin = false) => {
+    if (esAdmin) {
+        const { rowCount } = await db.query(
+            `UPDATE citas SET estado = 'cancelada' WHERE id = $1 AND estado != 'cancelada'`,
+            [id]
+        );
+        return rowCount > 0;
+    }
+
     const { rowCount } = await db.query(
-        `UPDATE citas SET estado = 'cancelada' WHERE id = $1 AND cliente_id = $2 AND estado = 'pendiente'`,
+        `UPDATE citas SET estado = 'cancelada' WHERE id = $1 AND cliente_id = $2 AND estado != 'cancelada'`,
         [id, clienteId]
     );
     return rowCount > 0;
+};
+
+const actualizarCita = async (id, datos) => {
+    const campos = [];
+    const valores = [];
+    let paramIndex = 1;
+
+    for (const [key, value] of Object.entries(datos)) {
+        if (value !== undefined) {
+            campos.push(`${key} = $${paramIndex}`);
+            valores.push(value);
+            paramIndex++;
+        }
+    }
+
+    if (campos.length === 0) return false;
+
+    valores.push(id);
+    const sql = `UPDATE citas SET ${campos.join(', ')} WHERE id = $${paramIndex}`;
+    const { rowCount } = await db.query(sql, valores);
+    return rowCount > 0;
+};
+
+const verificarDisponibilidadEdicion = async (id, fecha, hora, servicioId) => {
+    const { rows: servicio } = await db.query('SELECT duracion_minutos FROM servicios WHERE id = $1', [servicioId]);
+    if (!servicio.length) return false;
+
+    const duracion = servicio[0].duracion_minutos;
+
+    const { rows: citas } = await db.query(
+        `SELECT COUNT(*) as count FROM citas
+         WHERE fecha = $1 AND estado != 'cancelada'
+         AND hora >= $2 AND hora < ($2::time + ($3 || ' minutes')::interval)
+         AND id != $4`,
+        [fecha, hora, duracion, id]
+    );
+
+    return parseInt(citas[0].count) === 0;
 };
 
 const obtenerTodasCitas = async (filtro = {}) => {
@@ -166,7 +212,9 @@ module.exports = {
     obtenerCitaPorId,
     actualizarEstadoCita,
     cancelarCita,
+    actualizarCita,
     obtenerTodasCitas,
     verificarDisponibilidad,
+    verificarDisponibilidadEdicion,
     obtenerHorariosDisponibles
 };
