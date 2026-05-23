@@ -1,5 +1,5 @@
 const errorHandler = (err, req, res, next) => {
-    console.error(err.stack);
+    console.error('Backend Error:', err);
 
     if (err.code === '23505') {
         return res.status(409).json({ error: 'El registro ya existe' });
@@ -15,8 +15,13 @@ const errorHandler = (err, req, res, next) => {
 
     const status = err.status || 500;
     const message = err.message || 'Error interno del servidor';
+    const payload = { error: message };
 
-    res.status(status).json({ error: message });
+    if (process.env.NODE_ENV !== 'production' && err.code) {
+        payload.code = err.code;
+    }
+
+    res.status(status).json(payload);
 };
 
 module.exports = errorHandler;

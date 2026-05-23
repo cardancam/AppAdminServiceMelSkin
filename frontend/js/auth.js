@@ -17,41 +17,33 @@ if(loginForm){
             return;
         }
 
+        const submitBtn = loginForm.querySelector('button[type="submit"], button');
+        const origText = submitBtn ? submitBtn.innerText : null;
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.innerText = 'Enviando...'; }
+
         try{
-
-            const response = await fetch(`${API_URL}/auth/login`,{
-
+            const response = await fetch(`${API_URL}/api/auth/login`,{
                 method:"POST",
-
-                headers:{
-                    "Content-Type":"application/json"
-                },
-
-                body:JSON.stringify({
-                    email,
-                    password
-                })
-
+                headers:{ "Content-Type":"application/json" },
+                body:JSON.stringify({ email, password })
             });
 
-            const data = await response.json();
+            let data = null;
+            try { data = await response.json(); } catch (e) { data = null; }
 
             if(response.ok){
-
-                localStorage.setItem("token", data.token);
-
+                localStorage.setItem("token", data && data.token ? data.token : '');
                 window.location.href = "agenda.html";
-
             }else{
-
-                alert(data.error);
-
+                const err = (data && data.error) ? data.error : `Error ${response.status} ${response.statusText}`;
+                alert(err);
             }
 
         }catch(error){
-
-            console.log(error);
-
+            console.error(error);
+            alert("Error de conexión con el servidor. Revisa que el backend esté en funcionamiento.");
+        }finally{
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.innerText = origText; }
         }
 
     });
@@ -82,42 +74,32 @@ if(registroForm){
             return;
         }
 
+        const submitBtn = registroForm.querySelector('button[type="submit"], button');
+        const origText = submitBtn ? submitBtn.innerText : null;
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.innerText = 'Enviando...'; }
+
         try{
-
-            const response = await fetch(`${API_URL}/auth/register`,{
-
+            const response = await fetch(`${API_URL}/api/auth/register`,{
                 method:"POST",
-
-                headers:{
-                    "Content-Type":"application/json"
-                },
-
-                body:JSON.stringify({
-                    nombre,
-                    apellido,
-                    email,
-                    telefono,
-                    password
-                })
-
+                headers:{ "Content-Type":"application/json" },
+                body:JSON.stringify({ nombre, apellido, email, telefono, password })
             });
 
-            const data = await response.json();
+            let data = null;
+            try { data = await response.json(); } catch (e) { data = null; }
 
             if(response.ok){
-
                 window.location.href = "login.html";
-
             }else{
-
-                alert(data.error);
-
+                const err = (data && data.error) ? data.error : `Error ${response.status} ${response.statusText}`;
+                alert(err);
             }
 
         }catch(error){
-
-            console.log(error);
-
+            console.error(error);
+            alert("Error de conexión con el servidor. Revisa que el backend esté en funcionamiento.");
+        }finally{
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.innerText = origText; }
         }
 
     });

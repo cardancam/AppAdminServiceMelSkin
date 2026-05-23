@@ -8,6 +8,10 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use((req, res, next) => {
+    console.log(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl} body=${JSON.stringify(req.body)}`);
+    next();
+});
 
 // Servir archivos estáticos del frontend
 app.use(express.static(path.join(__dirname, '../../frontend')));
