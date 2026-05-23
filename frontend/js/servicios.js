@@ -1,6 +1,3 @@
-<<<<<<< Updated upstream
-const API_URL = "http://localhost:3000/api";
-=======
 ﻿const isHomePage = document.body.classList.contains('home-page');
 const featuredLimit = isHomePage ? 3 : undefined;
 
@@ -11,14 +8,12 @@ const placeholderServices = [
         precio: 100000,
         duracion_minutos: 90,
         categoria: 'Maquillaje',
-        imagen_url: './images/maquillaje-halloween.jpg'
+        imagen_url: './Imagenes/maquillaje-halloween.jpg'
     }
 ];
 
-const formatPrice = (n) => {
-    if (n === undefined || n === null || n === '') return '';
-    const num = Number(n) || 0;
-    return num.toLocaleString('es-CO');
+const formatPrice = (num) => {
+    return Number(num).toLocaleString('es-CO');
 };
 
 const getDefaultPrice = (name) => {
@@ -35,68 +30,24 @@ const getDefaultPrice = (name) => {
 };
 
 const getImageForName = (name) => {
-    if (!name) return './images/maquillaje-profesional.jpg';
-    if (name.includes('hallow')) return './images/maquillaje-halloween.jpg';
-    if (name.includes('manicur') || name.includes('manicure')) return './images/Manicure.jpg';
-    if (name.includes('pedic') || name.includes('pedicure')) return './images/pedicure.jpg';
-    if (name.includes('limpieza')) return './images/limpieza facial.jpg';
-    if (name.includes('depil')) return './images/depilado piernas.png';
-    if (name.includes('tinte')) return './images/tinte completo.jpg';
-    if (name.includes('peinad') || name.includes('brushing')) return './images/peinados.jpg';
-    if (name.includes('masaj')) return './images/masaje-relajante.jpg';
-    if (name.includes('maquill')) return './images/maquillaje-profesional.jpg';
-    return './images/maquillaje-profesional.jpg';
+    if (!name) return './Imagenes/maquillaje-profesional.jpg';
+    if (name.includes('hallow')) return './Imagenes/maquillaje-halloween.jpg';
+    if (name.includes('manicur') || name.includes('manicure')) return './Imagenes/manicure.jpg';
+    if (name.includes('pedic') || name.includes('pedicure')) return './Imagenes/pedicure.jpg';
+    if (name.includes('limpieza')) return './Imagenes/limpieza-facial.jpg';
+    if (name.includes('depil')) return './Imagenes/depilacion.png';
+    if (name.includes('tinte')) return './Imagenes/tinte.jpg';
+    if (name.includes('peinad') || name.includes('brushing')) return './Imagenes/peinados.jpg';
+    if (name.includes('masaj')) return './Imagenes/masaje-relajante.jpg';
+    if (name.includes('maquill')) return './Imagenes/maquillaje-profesional.jpg';
+    return './Imagenes/maquillaje/maquillaje-profesional.jpg';
 };
->>>>>>> Stashed changes
 
 async function cargarServicios() {
     try {
-        document.getElementById('loader').classList.remove('d-none');
+        const loader = document.getElementById('loader');
+        if (loader) loader.classList.remove('d-none');
 
-<<<<<<< Updated upstream
-        document.getElementById("loader").classList.remove("d-none");
-
-        let servicios = [];
-
-        try {
-
-            const response = await fetch(`${API_URL}/servicios`);
-            servicios = await response.json();
-
-        } catch {
-
-            servicios = [
-
-                {
-                    nombre: "Limpieza Facial",
-                    descripcion: "Tratamiento facial premium para hidratación profunda.",
-                    precio: 120000,
-                    duracion_minutos: 60,
-                    imagen_url: "https://images.unsplash.com/photo-1515377905703-c4788e51af15"
-                },
-
-                {
-                    nombre: "Manicure Spa",
-                    descripcion: "Cuidado profesional para uñas y manos.",
-                    precio: 80000,
-                    duracion_minutos: 45,
-                    imagen_url: "https://images.unsplash.com/photo-1604654894610-df63bc536371"
-                },
-
-                {
-                    nombre: "Keratina",
-                    descripcion: "Alisado y nutrición capilar profesional.",
-                    precio: 250000,
-                    duracion_minutos: 180,
-                    imagen_url: "https://images.unsplash.com/photo-1522337660859-02fbefca4702"
-                }
-
-            ];
-
-        }
-
-        const container = document.getElementById("servicios-container");
-=======
         const response = await fetch(`${API_URL}/api/servicios`);
         if (!response.ok) {
             throw new Error('Error al cargar servicios');
@@ -118,12 +69,12 @@ async function cargarServicios() {
             }
         });
         servicios = Object.values(byNameMap);
->>>>>>> Stashed changes
 
         if (!servicios.some(s => (s.nombre || '').toLowerCase().includes('hallow'))) {
             servicios = servicios.concat(placeholderServices);
         }
         const container = document.getElementById('servicios-container');
+        if (!container) return;
         container.innerHTML = '';
 
         // On home page, prioritize showing three distinct makeup services: boda, quince, halloween
@@ -140,15 +91,15 @@ async function cargarServicios() {
             };
 
             const wanted = [
-                { keys: ['hallow', 'halloween'], title: 'Maquillaje Halloween', img: './images/maquillaje-halloween.jpg' },
-                { keys: ['boda'], title: 'Maquillaje de boda', img: './images/maquillaje-profesional.jpg' },
-                { keys: ['quince', 'quincea', 'quinceaños', 'quinceañera'], title: 'Maquillaje de quince', img: './images/maquillaje-profesional.jpg' }
+                { keys: ['hallow', 'halloween'], title: 'Maquillaje Halloween', img: './Imagenes/maquillaje-halloween.jpg' },
+                { keys: ['boda'], title: 'Maquillaje de boda', img: './Imagenes/maquillaje-profesional.jpg' },
+                { keys: ['quince', 'quincea', 'quinceaños', 'quinceañera'], title: 'Maquillaje de quince', img: './Imagenes/maquillaje-profesional.jpg' }
             ];
 
             const placeholders = [
                 ...placeholderServices,
-                { nombre: 'Maquillaje de boda', descripcion: 'Maquillaje para novias', precio: 150000, duracion_minutos: 120, imagen_url: './images/maquillaje-profesional.jpg' },
-                { nombre: 'Maquillaje de quince', descripcion: 'Maquillaje para quinceañeras', precio: 130000, duracion_minutos: 90, imagen_url: './images/maquillaje-profesional.jpg' }
+                { nombre: 'Maquillaje de boda', descripcion: 'Maquillaje para novias', precio: 150000, duracion_minutos: 120, imagen_url: './Imagenes/maquillaje-profesional.jpg' },
+                { nombre: 'Maquillaje de quince', descripcion: 'Maquillaje para quinceañeras', precio: 130000, duracion_minutos: 90, imagen_url: './Imagenes/maquillaje-profesional.jpg' }
             ];
 
             const featured = [];
@@ -241,7 +192,12 @@ async function cargarServicios() {
         document.getElementById('loader').classList.add('d-none');
     } catch (error) {
         console.error('Error cargando servicios:', error);
-        document.getElementById('loader').classList.add('d-none');
+        const container = document.getElementById('servicios-container');
+        if (container) {
+            container.innerHTML = '<div class="alert alert-danger" role="alert">No se pudieron cargar los servicios. Revisa que el backend esté en funcionamiento.</div>';
+        }
+        const loader = document.getElementById('loader');
+        if (loader) loader.classList.add('d-none');
     }
 }
 

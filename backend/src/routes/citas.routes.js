@@ -9,6 +9,7 @@ const {
     getMisCitas,
     cancelarCita,
     getTodasCitas,
+    actualizarCita,
     actualizarEstadoCita,
     getHorariosDisponibles
 } = require('../controllers/citas.controller');
@@ -28,11 +29,21 @@ router.post('/',
 );
 
 router.put('/:id/cancelar', authMiddleware, cancelarCita);
-
+router.delete('/:id', authMiddleware, cancelarCita);
+router.put('/:id',
+    authMiddleware,
+    [
+        body('servicio_id').optional().isInt({ min: 1 }).withMessage('Servicio inválido'),
+        body('fecha').optional().isISO8601().withMessage('Fecha inválida'),
+        body('hora').optional().matches(/^([01]\d|2[0-3]):[0-5]\d$/).withMessage('Hora inválida (formato HH:MM)'),
+        body('notas').optional().isString().trim().escape()
+    ],
+    validate,
+    actualizarCita
+);
 router.get('/', authMiddleware, adminOnly, getTodasCitas);
 router.put('/:id/estado',
     authMiddleware,
-    adminOnly,
     [
         body('estado').isIn(['pendiente', 'confirmada', 'cancelada', 'completada']).withMessage('Estado inválido')
     ],
