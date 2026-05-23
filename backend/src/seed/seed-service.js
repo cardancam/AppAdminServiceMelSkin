@@ -11,7 +11,7 @@ const seedMaquillajeHalloween = async () => {
     const precio = 100000;
     const duracion_minutos = 90;
     const categoria = 'Maquillaje';
-    const imagen_url = './images/maquillaje-halloween.jpg';
+    const imagen_url = './Imagenes/maquillaje-halloween.jpg';
 
     const { rows } = await db.query(
         'SELECT id FROM servicios WHERE LOWER(nombre) = LOWER($1) LIMIT 1',
