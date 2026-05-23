@@ -141,7 +141,7 @@ async function cargarServicios() {
                 }
             }
 
-            // If still less than 3, fill with placeholders
+            
             let phIdx = 0;
             while (featured.length < 3 && phIdx < placeholders.length) {
                 const placeholder = placeholders[phIdx];
@@ -153,7 +153,7 @@ async function cargarServicios() {
 
             serviciosToRender = featured.slice(0,3);
         }
-        // normalize image and price for all items to render
+        
         serviciosToRender = serviciosToRender.map(s => {
             const name = (s.nombre || '').toLowerCase();
             const copy = Object.assign({}, s);
